@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <title>卫戍协议 · 盟约关系图</title>
 <style>
-:root{--paper:#fbfbf8;--back:#edeeea;--ink:#1b2b2e;--muted:#535f60;--border:#d9ddda;--teal:#176e64;--teal-light:#75a29d;--orange:#a4502a;--orange-light:#d59977;--label:#fbfbf8;font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--back)}
+:root{--paper:#fbfbf8;--back:#edeeea;--ink:#1b2b2e;--muted:#535f60;--border:#d9ddda;--teal:#176e64;--teal-light:#75a29d;--small-green:#268044;--orange:#a4502a;--orange-light:#d59977;--label:#fbfbf8;font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--back)}
 *{box-sizing:border-box}body{margin:0}main{width:min(1180px,100%);margin:auto;padding:32px clamp(12px,3vw,36px) 22px}
 .eyebrow{margin:0 0 8px;color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.12em}
 header{display:flex;gap:12px 28px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
@@ -15,17 +15,17 @@ button{font:inherit}#reset{background:var(--paper);border:1px solid var(--border
 .figure{border:1px solid var(--border);border-radius:12px;background:var(--paper);overflow:hidden}
 .figure-head{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:11px 17px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted)}
 #status{font-size:14px;font-weight:700;color:var(--ink)}
-.keys{display:flex;align-items:center;gap:9px 16px;flex-wrap:wrap}.key{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.key::before{content:"";display:block;width:17px;height:2px;background:var(--orange-light)}.key.context::before{background:var(--teal-light)}.key[hidden]{display:none}
+.keys{display:flex;align-items:center;gap:9px 16px;flex-wrap:wrap}.key{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.key::before{content:"";display:block;width:17px;height:2px;background:var(--small-green)}.key.context::before{height:1px}.key[hidden]{display:none}
 .plot{overflow:auto;background-image:radial-gradient(#e1e4df .75px,transparent .8px);background-size:19px 19px}
 svg{display:block;width:100%;min-width:750px;height:auto;user-select:none}
-svg .wire{stroke:var(--orange-light);stroke-width:1.65;fill:none}svg .edge.context .wire{stroke:var(--teal-light);stroke-width:1.55}svg .edge.primary .wire{stroke:var(--orange);stroke-width:2.05}svg .hit-line{stroke:transparent;stroke-width:14}svg .edge:hover .wire{stroke:var(--orange);stroke-width:2.7}svg .edge.context:hover .wire{stroke:var(--teal)}
+svg .wire{stroke:var(--edge-color,var(--small-green));stroke-width:1.65;fill:none}svg .edge.context .wire{stroke-width:1.55}svg .edge.primary .wire{stroke-width:2.05}svg .hit-line{stroke:transparent;stroke-width:14}
 .tag{pointer-events:none}.tag rect{fill:var(--label);stroke:#e4d9d0;stroke-width:.85}.tag text{fill:#4d392d;font-size:14px;font-weight:550}.tag.context rect{stroke:#cfdedb}.tag.context text{fill:#28534f}
-.bond{cursor:pointer;outline:none}.bond .dot{fill:var(--teal);stroke:var(--paper);stroke-width:2}.bond.extension .dot{fill:var(--paper);stroke:var(--teal);stroke-width:2.15}.bond.selected .dot{fill:var(--orange);stroke:var(--paper);stroke-width:2}.bond .ring{fill:none;stroke:var(--teal);stroke-width:1.6;opacity:0}.bond.selected .ring{opacity:1;stroke:var(--orange)}.bond:is(:hover,:focus-visible) .ring{opacity:1;stroke-width:2.5}.bond text{font-size:16px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4.5px;stroke-linejoin:round}
+.bond{cursor:pointer;outline:none}.bond .dot{fill:var(--dot-color,var(--small-green));stroke:var(--paper);stroke-width:2}.bond.hollow .dot{fill:var(--paper);stroke:var(--small-green);stroke-width:2.15}.bond .ring{fill:none;stroke:var(--dot-color,var(--small-green));stroke-width:1.6;opacity:0}.bond.selected .ring{opacity:1}.bond:is(:hover,:focus-visible) .ring{opacity:1;stroke-width:2.5}.bond text{font-size:16px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4.5px;stroke-linejoin:round}
 .filters{background:var(--paper);border:1px solid var(--border);border-radius:12px;margin:0 0 12px;padding:13px 16px}.filter-head{display:flex;gap:8px 15px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}.filter-head h2{margin:0;font-size:14px}.filter-actions{display:flex;gap:6px;flex-wrap:wrap}.filter-actions button{background:var(--paper);border:1px solid var(--border);border-radius:5px;padding:4px 9px;color:var(--teal);font-size:12px;cursor:pointer;white-space:nowrap}.filter-actions button:hover{border-color:var(--teal)}.filter-actions button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}.filter-row{display:grid;grid-template-columns:5em 1fr;gap:5px 10px;align-items:baseline;margin-top:7px;font-size:13px}.filter-group-title{color:var(--muted);font-weight:650}.choices{display:flex;flex-wrap:wrap;gap:5px}.choices label{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--border);border-radius:5px;padding:4px 8px;cursor:pointer;white-space:nowrap}.choices label:has(input:checked){background:#ebf3ef;border-color:#abc9bd}.choices input{margin:0;accent-color:var(--teal)}.choices label:focus-within{outline:2px solid var(--teal);outline-offset:1px}.empty{fill:var(--muted);font-size:17px;text-anchor:middle}.plot.dense svg{min-width:970px}
 @media(max-width:570px){.filter-row{grid-template-columns:1fr}.filters{padding:12px}}
-.key.direct::before{background:#7187a4}.key.primary::before{background:var(--orange)}.key.triple::before{background:#8866b24a;height:9px;clip-path:polygon(50% 0%,100% 100%,0% 100%)}
+.key.direct::before{background:linear-gradient(90deg,#2460aa 0 33%,#bf4d43 33% 66%,#7546ac 66%)}.key.primary::before{height:3px}.key.triple::before{background:#8866b24a;height:9px;clip-path:polygon(50% 0%,100% 100%,0% 100%)}
 .triangle-fills,.triangle-names{pointer-events:none}.triangle-fills polygon{fill-opacity:.23}.triangle-names text{font-weight:750;paint-order:stroke;stroke:var(--paper);stroke-width:2.6px;stroke-linejoin:round}
-svg .edge.direct .wire{stroke:#7187a4;stroke-width:1.9}svg .edge.direct:hover .wire{stroke:#3b597a;stroke-width:2.7}svg .tag.direct rect{stroke:#d0d8e2}svg .tag.direct text{fill:#2c4260}svg .bond.core:not(.selected) .dot{fill:#253c59;stroke:var(--paper);stroke-width:2}
+svg .edge.direct .wire{stroke-width:1.9}svg .edge:hover .wire{stroke-width:2.7}svg .tag.direct rect{stroke:#d0d8e2}svg .tag.direct text{fill:#2c4260}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:12px;margin-top:12px;line-height:1.65}footer span:first-child{color:var(--teal)}
 @media(max-width:570px){main{padding-top:20px}header{margin-bottom:14px}.figure-head{padding:10px 12px}footer{font-size:11px}}
 </style>
@@ -42,10 +42,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;co
 <div class="filter-row"><span id="smallTitle" class="filter-group-title">小盟约</span><div id="smallChoices" class="choices" role="group" aria-labelledby="smallTitle"></div></div>
 </section>
 <section class="figure" aria-label="交互关系图">
-<div class="figure-head"><div id="status" role="status" aria-live="polite"></div><div class="keys" aria-label="图例"><span id="mainKey" class="key">小盟约之间</span><span id="directKey" class="key direct" hidden>含大盟约的连线</span><span id="contextKey" class="key context" hidden>邻居之间的连线</span><span id="triangleKey" class="key triple" hidden>同一干员连接三个盟约</span></div></div>
+<div class="figure-head"><div id="status" role="status" aria-live="polite"></div><div class="keys" aria-label="图例"><span id="mainKey" class="key">小盟约之间</span><span id="directKey" class="key direct" hidden>大盟约连线随各自节点配色</span><span id="contextKey" class="key context" hidden>小盟约邻居之间</span><span id="triangleKey" class="key triple" hidden>同一干员连接三个盟约</span></div></div>
 <div class="plot" id="plot"><svg id="graph" viewBox="0 0 1080 650" role="group" aria-label="点击盟约在已勾选范围内聚焦；点击空白处返回主视图"></svg></div>
 </section>
-<footer><span>深蓝点：大盟约　实心绿点：经典小盟约　空心点：扩展小盟约</span><span>点击盟约聚焦 · 点击空白或 Esc 返回主视图 · 窄屏可左右滑动</span></footer>
+<footer><span>彩色实点：大盟约　实心绿点：直连至少一个已勾选的大盟约　空心绿点：未直连</span><span>点击盟约聚焦 · 点击空白或 Esc 返回主视图 · 窄屏可左右滑动</span></footer>
 </main>
 <script id="graph-data" type="application/json">{"names":["精准","迅捷","灵巧","坚守","不屈","奥术","突袭","聚合","远见","奇迹","助力","投资人","协防干员","莱塔尼亚","维多利亚","伊比利亚","叙拉古","谢拉格","乌萨斯","阿戈尔","卡西米尔","萨尔贡","炎"],"coreStart":13,"edges":[[0,1,["蕾缪安·Ⅵ"]],[0,2,["承曦格雷伊·Ⅱ"]],[0,5,["霍尔海雅·Ⅳ"]],[0,8,["空弦·Ⅲ"]],[0,10,["迷迭香·Ⅴ"]],[0,13,["折光·Ⅱ"]],[0,15,["旅骨·Ⅲ"]],[0,16,["伺夜·Ⅲ"]],[0,17,["雪猎·Ⅱ"]],[0,20,["远牙·Ⅳ"]],[0,21,["鸿雪·Ⅴ"]],[0,22,["截云·Ⅱ"]],[1,2,["陨星·Ⅰ"]],[1,3,["青枳·Ⅲ"]],[1,5,["溯光星源·Ⅴ"]],[1,7,["波登可·Ⅱ"]],[1,8,["妮芙·Ⅵ"]],[1,12,["初雪·Ⅲ"]],[1,13,["卡涅利安·Ⅲ"]],[1,14,["烛煌·Ⅵ"]],[1,15,["引星棘刺·Ⅵ"]],[1,16,["忍冬·Ⅲ"]],[1,17,["初雪·Ⅲ"]],[1,18,["冻河·Ⅴ"]],[1,20,["焰尾·Ⅴ"]],[1,21,["卡涅利安·Ⅲ"]],[1,22,["烛煌·Ⅵ"]],[2,4,["隐德来希·Ⅴ"]],[2,5,["卡达·Ⅰ"]],[2,7,["华法琳·Ⅳ"]],[2,9,["云迹·Ⅱ"]],[2,10,["帕拉斯·Ⅵ"]],[2,11,["凛御银灰·Ⅴ"]],[2,14,["水灯心·Ⅲ"]],[2,15,["海沫·Ⅲ"]],[2,17,["凛御银灰·Ⅴ"]],[2,18,["奥尔佳·Ⅲ"]],[2,19,["水月·Ⅳ"]],[2,21,["佩佩·Ⅴ"]],[2,22,["仇白·Ⅳ"]],[3,4,["摆渡人·Ⅰ"]],[3,10,["罗比菈塔·Ⅲ"]],[3,12,["塞雷娅·Ⅴ","机械师·Ⅵ"]],[3,13,["车尔尼·Ⅲ"]],[3,14,["涤火杰西卡·Ⅳ"]],[3,15,["温蒂·Ⅳ"]],[3,17,["角峰·Ⅰ"]],[3,19,["深巡·Ⅲ"]],[3,21,["泡泡·Ⅱ"]],[3,22,["拜松·Ⅰ"]],[4,6,["史尔特尔·Ⅵ"]],[4,16,["斥罪·Ⅳ"]],[4,18,["折桠·Ⅰ"]],[4,19,["幽灵鲨·Ⅰ"]],[4,20,["砾·Ⅱ"]],[4,21,["森蚺·Ⅳ"]],[5,6,["伊桑·Ⅲ"]],[5,8,["逻各斯·Ⅵ"]],[5,12,["塔露拉·Ⅵ"]],[5,13,["艾雅法拉·Ⅳ","薇薇安娜·Ⅴ"]],[5,14,["Miss.Christine·Ⅱ"]],[5,15,["棘刺·Ⅴ"]],[5,16,["荒芜拉普兰德·Ⅵ"]],[5,17,["圣聆初雪·Ⅴ"]],[5,18,["真理·Ⅱ","塔露拉·Ⅵ"]],[5,20,["薇薇安娜·Ⅴ"]],[5,21,["异客·Ⅳ"]],[5,22,["夕·Ⅵ"]],[6,16,["贝洛内·Ⅴ"]],[6,18,["赫拉格·Ⅳ"]],[6,19,["斯卡蒂·Ⅲ"]],[6,20,["瑕光·Ⅲ","耀骑士临光·Ⅵ"]],[7,8,["纯烬艾雅法拉·Ⅴ"]],[7,9,["遥·Ⅵ"]],[7,12,["夜莺·Ⅳ"]],[7,13,["纯烬艾雅法拉·Ⅴ"]],[7,15,["瑰盐·Ⅱ","流明·Ⅳ"]],[7,16,["铃兰·Ⅴ"]],[7,18,["乌啾·Ⅲ"]],[7,19,["浊心斯卡蒂·Ⅵ"]],[7,21,["莎草·Ⅱ"]],[7,22,["风絮·Ⅲ"]],[8,13,["纯烬艾雅法拉·Ⅴ"]],[8,14,["凯瑟琳·Ⅲ"]],[8,20,["历阵锐枪芬·Ⅲ"]],[8,22,["黍·Ⅴ"]],[9,10,["星源·Ⅱ"]],[9,13,["复奏·Ⅱ"]],[9,14,["维娜·维多利亚·Ⅴ"]],[9,16,["复奏·Ⅱ","安洁莉娜·Ⅳ"]],[9,17,["耶拉·Ⅲ"]],[9,18,["怒潮凛冬·Ⅴ"]],[10,14,["白铁·Ⅳ"]],[10,19,["安哲拉·Ⅱ"]],[10,20,["野鬃·Ⅰ"]],[11,17,["凛御银灰·Ⅴ"]],[11,22,["老鲤·Ⅴ"]],[12,17,["初雪·Ⅲ"]],[12,18,["塔露拉·Ⅵ"]],[13,16,["复奏·Ⅱ"]],[13,17,["锏·Ⅵ"]],[13,20,["薇薇安娜·Ⅴ","锏·Ⅵ"]],[13,21,["卡涅利安·Ⅲ"]],[14,17,["哈洛德·Ⅱ"]],[14,22,["烛煌·Ⅵ"]],[17,20,["锏·Ⅵ"]]],"layouts":{"all":{"points":{"0":[809,134],"1":[412,373],"2":[741,577],"3":[999,188],"4":[1122,675],"5":[679,407],"6":[1150,846],"7":[529,489],"8":[668,74],"9":[1014,794],"10":[1218,75],"11":[215,529],"12":[85,208],"13":[1040,537],"14":[584,637],"15":[351,158],"16":[574,846],"17":[817,317],"18":[440,791],"19":[1372,646],"20":[1374,149],"21":[1087,359],"22":[83,419]},"width":1460,"height":920},"overview":{"points":{"0":[504,362],"1":[164,258],"2":[605,500],"3":[681,65],"4":[819,260],"5":[585,164],"6":[674,286],"7":[200,576],"8":[392,268],"9":[944,580],"10":[995,334],"11":[825,485],"12":[70,147]},"width":1080,"height":650},"focus":{"0":{"points":{"0":[490,289],"1":[600,476],"2":[333,516],"5":[745,396],"8":[659,111],"10":[85,155],"13":[807,169],"15":[536,583],"16":[984,417],"17":[307,298],"20":[296,131],"21":[835,519],"22":[449,434]},"width":1080,"height":650},"1":{"points":{"0":[730,193],"1":[533,257],"2":[395,66],"3":[472,584],"5":[576,412],"7":[516,75],"8":[269,217],"12":[321,565],"13":[722,584],"14":[76,247],"15":[942,393],"16":[902,66],"17":[760,368],"18":[299,376],"20":[979,233],"21":[464,434],"22":[331,142]},"width":1080,"height":650},"2":{"points":{"0":[321,476],"1":[539,412],"2":[598,299],"4":[967,562],"5":[323,293],"7":[667,477],"9":[800,91],"10":[571,550],"11":[161,66],"14":[275,170],"15":[259,584],"17":[506,90],"18":[807,237],"19":[807,521],"21":[832,415],"22":[182,401]},"width":1080,"height":650},"3":{"points":{"1":[509,448],"3":[354,199],"4":[127,397],"10":[263,68],"12":[668,209],"13":[454,584],"14":[456,67],"15":[326,402],"17":[811,424],"19":[85,184],"21":[76,519],"22":[838,107]},"width":1080,"height":650},"4":{"points":{"2":[135,71],"3":[248,364],"4":[538,326],"6":[670,326],"16":[819,98],"18":[393,123],"19":[192,496],"20":[721,564],"21":[247,218]},"width":1080,"height":650},"5":{"points":{"0":[707,210],"1":[571,375],"2":[863,319],"5":[465,272],"6":[76,388],"8":[319,372],"12":[269,475],"13":[537,86],"14":[818,476],"15":[914,434],"16":[392,67],"17":[521,579],"18":[369,584],"20":[277,242],"21":[951,69],"22":[966,224]},"width":1080,"height":650},"6":{"points":{"4":[991,168],"5":[322,503],"6":[519,350],"16":[594,139],"18":[814,532],"19":[856,322],"20":[504,66]},"width":1080,"height":650},"7":{"points":{"1":[308,228],"2":[387,527],"7":[575,338],"8":[369,74],"9":[805,540],"12":[267,392],"13":[615,186],"15":[174,456],"16":[856,222],"18":[412,328],"19":[500,479],"21":[545,66],"22":[146,75]},"width":1080,"height":650},"8":{"points":{"0":[304,341],"1":[451,445],"5":[505,575],"7":[630,300],"8":[582,66],"13":[472,236],"14":[743,504],"20":[143,337],"22":[802,354]},"width":1080,"height":650},"9":{"points":{"2":[998,198],"7":[502,118],"9":[519,298],"10":[870,328],"13":[332,399],"14":[673,397],"16":[220,177],"17":[778,582],"18":[646,189]},"width":1080,"height":650},"10":{"points":{"0":[789,444],"2":[355,583],"3":[891,89],"9":[483,393],"10":[508,190],"14":[423,92],"19":[819,542],"20":[815,269]},"width":1080,"height":650},"11":{"points":{"2":[385,307],"11":[647,324],"17":[500,560],"22":[532,71]},"width":1080,"height":650},"12":{"points":{"1":[328,292],"3":[531,213],"5":[137,104],"7":[486,460],"12":[644,333],"17":[532,93],"18":[468,583]},"width":1080,"height":650},"13":{"points":{"0":[659,176],"1":[614,505],"3":[366,222],"5":[722,430],"7":[259,584],"8":[808,519],"9":[157,189],"13":[428,357],"16":[249,395],"17":[423,77],"20":[836,156],"21":[381,519]},"width":1080,"height":650},"14":{"points":{"1":[355,377],"2":[454,91],"3":[472,419],"5":[145,334],"8":[115,584],"9":[732,224],"10":[589,324],"14":[584,583],"17":[453,272],"22":[232,535]},"width":1080,"height":650},"15":{"points":{"0":[555,396],"1":[748,109],"2":[259,120],"3":[584,285],"5":[568,539],"7":[551,154],"15":[455,241]},"width":1080,"height":650},"16":{"points":{"0":[852,337],"1":[726,211],"4":[392,547],"5":[893,88],"6":[891,442],"7":[397,289],"9":[117,427],"13":[450,115],"16":[560,439]},"width":1080,"height":650},"17":{"points":{"0":[868,217],"1":[598,268],"2":[505,450],"3":[405,300],"5":[583,66],"9":[480,578],"11":[97,377],"12":[206,104],"13":[696,505],"14":[328,506],"17":[248,253],"20":[737,188]},"width":1080,"height":650},"18":{"points":{"1":[622,179],"2":[821,446],"4":[552,584],"5":[498,223],"6":[152,584],"7":[764,126],"9":[970,498],"12":[268,152],"18":[502,449]},"width":1080,"height":650},"19":{"points":{"2":[644,189],"3":[224,463],"4":[159,154],"6":[324,405],"7":[388,207],"10":[794,584],"19":[662,457]},"width":1080,"height":650},"20":{"points":{"0":[499,217],"1":[438,325],"4":[758,584],"5":[473,569],"6":[622,513],"8":[527,451],"10":[600,82],"13":[288,296],"17":[323,110],"20":[789,255]},"width":1080,"height":650},"21":{"points":{"0":[435,415],"1":[538,298],"2":[659,528],"3":[1001,192],"4":[974,565],"5":[264,473],"7":[952,369],"13":[595,104],"21":[758,429]},"width":1080,"height":650},"22":{"points":{"0":[495,248],"1":[664,374],"2":[537,389],"3":[975,419],"5":[697,240],"7":[291,583],"8":[506,122],"11":[548,526],"14":[896,159],"22":[720,583]},"width":1080,"height":650}}}}</script>
 <script>
@@ -60,6 +60,8 @@ const directKey = document.getElementById('directKey');
 const contextKey = document.getElementById('contextKey');
 const triangleKey = document.getElementById('triangleKey');
 const defaultIds = names.map((_,i)=>i).slice(0,coreStart);
+// Colors stay tied to faction IDs, independent of selection and focus.
+const coreColors = ['#2460aa','#bf4d43','#7546ac','#ae570e','#167287','#a13978','#4c5c72','#77512e','#8d720c','#9f263c'];
 const checked = new Set(defaultIds);
 const inputs = names.map((name,id)=>{
   const label=document.createElement('label'), input=document.createElement('input');
@@ -81,7 +83,13 @@ const inputs = names.map((name,id)=>{
 let current = null, mainGraph;
 const arranged = new Map();
 function updateMain() {
-  mainGraph={ids:[...checked].sort((a,b)=>a-b),edges:edges.filter(([a,b])=>checked.has(a)&&checked.has(b))};
+  const selectedEdges=edges.filter(([a,b])=>checked.has(a)&&checked.has(b));
+  const linkedSmall=new Set();
+  for(const [a,b] of selectedEdges) {
+    if(a<coreStart && b>=coreStart) linkedSmall.add(a);
+    if(b<coreStart && a>=coreStart) linkedSmall.add(b);
+  }
+  mainGraph={ids:[...checked].sort((a,b)=>a-b),edges:selectedEdges,linkedSmall};
   arranged.clear();
   render(checked.has(current)?current:null);
 }
@@ -281,11 +289,11 @@ function render(focus=null, keyboard=false) {
   const {points,width,height,nodeLabels,edgeLabels,fillLabels}=arranged.get(focus);
   const outer=focus===null?0:links.filter(([a,b])=>a!==focus&&b!==focus).length;
   reset.disabled=focus===null;
-  mainKey.textContent=focus===null?'小盟约之间':'与焦点直接相连';
+  mainKey.textContent=focus===null?'小盟约之间':'焦点与小盟约之间';
   mainKey.setAttribute('class',focus===null?'key':'key primary');
-  mainKey.hidden=focus===null?!links.some(([a,b])=>a<coreStart&&b<coreStart):!links.length;
-  directKey.hidden=focus!==null||!links.some(([a,b])=>a>=coreStart||b>=coreStart);
-  contextKey.hidden=focus===null||!outer;
+  mainKey.hidden=!links.some(([a,b])=>a<coreStart&&b<coreStart&&(focus===null||a===focus||b===focus));
+  directKey.hidden=!links.some(([a,b])=>a>=coreStart||b>=coreStart);
+  contextKey.hidden=focus===null||!links.some(([a,b])=>a<coreStart&&b<coreStart&&a!==focus&&b!==focus);
   triangleKey.hidden=!triangles.length;
   status.textContent=focus===null?`主视图 · ${visible.size} 个盟约 / ${links.length} 条连线`:
     `聚焦 ${names[focus]} · ${visible.size-1} 个直接邻居 / ${links.length} 条连线（${outer} 条邻居互连）`;
@@ -313,6 +321,17 @@ function render(focus=null, keyboard=false) {
     const edge=create('g',{class:`edge ${kind}`,'data-edge':`${a}-${b}`},wires);
     create('title',{},edge,`${names[a]} — ${names[b]}${people.length?'：'+people.join('、'):''}`);
     const [x1,y1]=points[a], [x2,y2]=points[b];
+    if(a>=coreStart && b>=coreStart) {
+      // A shared edge uses each faction's own color on its half.
+      const id=`core-edge-${a}-${b}`;
+      const defs=create('defs',{},edge);
+      const split=create('linearGradient',{id,gradientUnits:'userSpaceOnUse',x1,y1,x2,y2},defs);
+      create('stop',{offset:'50%','stop-color':coreColors[a-coreStart]},split);
+      create('stop',{offset:'50%','stop-color':coreColors[b-coreStart]},split);
+      edge.setAttribute('style',`--edge-color:url(#${id})`);
+    } else if(direct) {
+      edge.setAttribute('style',`--edge-color:${coreColors[Math.max(a,b)-coreStart]}`);
+    }
     create('line',{x1,y1,x2,y2,class:'wire'},edge);
     create('line',{x1,y1,x2,y2,class:'hit-line'},edge);
     if(!people.length) return;
@@ -325,7 +344,9 @@ function render(focus=null, keyboard=false) {
     const [x,y]=points[id], label=nodeLabels.get(id);
     const chosen=id===focus;
     const core=id>=coreStart;
-    const node=create('g',{class:`bond${core?' core':id>=8?' extension':''}${chosen?' selected':''}`,'data-node':id,tabindex:0,role:'button','aria-label':names[id],'aria-pressed':chosen},nodes);
+    const kind=core?'core':mainGraph.linkedSmall.has(id)?'linked':'hollow';
+    const node=create('g',{class:`bond ${kind}${chosen?' selected':''}`,'data-node':id,tabindex:0,role:'button','aria-label':names[id],'aria-pressed':chosen},nodes);
+    if(core) node.setAttribute('style',`--dot-color:${coreColors[id-coreStart]}`);
     create('circle',{cx:x,cy:y,r:18,fill:'transparent'},node);
     create('circle',{cx:x,cy:y,r:15,class:'ring'},node);
     create('circle',{cx:x,cy:y,r:core?12:chosen?11:9.5,class:'dot'},node);
